@@ -1,0 +1,1152 @@
+/* ShopNest stylesheet */
+
+/* ==========================================
+   1. BASIC STYLES
+   Default font, colours and headings for the whole website.
+   ========================================== */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f9f9f9;
+  color: #111;
+  font:
+    14px/1.6 Inter,
+    sans-serif;
+}
+
+h1,
+h2,
+h3 {
+  font-family: Montserrat, sans-serif;
+  line-height: 1.2;
+  margin: 0 0 12px;
+}
+
+h1 {
+  font-size: 34px;
+}
+
+h2 {
+  margin-top: 20px;
+  font-size: 22px;
+}
+
+h3 {
+  font-size: 15px;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+input,
+select,
+textarea {
+  font: inherit;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 7px;
+  background: #fff;
+}
+
+small {
+  color: #777;
+}
+
+del {
+  color: #888;
+}
+
+/* ==========================================
+   2. HEADER AND FOOTER
+   Flexbox places the logo, menu and icons in a row.
+   ========================================== */
+.bar,
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 16px max(24px, calc(50% - 520px));
+}
+
+.bar {
+  border-bottom: 1px solid #eee;
+}
+
+.logo {
+  font:
+    700 30px Montserrat,
+    sans-serif;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  order: 3;
+  width: 100%;
+  color: #666;
+  font-size: 13px;
+}
+
+nav .on {
+  color: #000;
+  border-bottom: 2px solid #000;
+}
+
+.icons {
+  display: flex;
+  gap: 18px;
+  font-size: 20px;
+}
+
+footer {
+  background: #fff;
+  padding-top: 36px;
+  padding-bottom: 36px;
+  color: #666;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+/* ==========================================
+   3. PAGE LAYOUT
+   Grid and Flexbox arrange the columns and boxes.
+   ========================================== */
+.wrap {
+  max-width: 1088px;
+  margin: auto;
+  padding: 24px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.two {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.two > * {
+  flex: 1;
+  min-width: 0;
+}
+
+.line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 0;
+}
+
+.panel {
+  display: block;
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 12px;
+}
+
+.box {
+  max-width: 420px;
+  margin: 60px auto;
+  padding: 32px;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+}
+
+.center {
+  text-align: center;
+}
+
+.split > * {
+  min-width: 0;
+}
+
+.line input {
+  min-width: 0;
+  flex: 1;
+}
+
+/* ==========================================
+   4. BUTTONS AND FORMS
+   Button colours and form fields.
+   ========================================== */
+.btn {
+  display: inline-block;
+  background: #000;
+  color: #fff;
+  border: 1px solid #000;
+  border-radius: 7px;
+  padding: 11px 20px;
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+}
+
+.btn.light {
+  background: transparent;
+  color: #000;
+}
+
+.btn.full {
+  display: block;
+  width: 100%;
+  margin-top: 10px;
+}
+
+.btn:disabled {
+  background: #eee;
+  border-color: #eee;
+  color: #888;
+}
+
+.btn.shop {
+  background: #5a31f4;
+  border-color: #5a31f4;
+}
+
+.btn.paypal {
+  background: #ffc439;
+  border-color: #ffc439;
+  color: #000;
+}
+
+.field {
+  display: block;
+  margin: 10px 0;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.field > * {
+  display: block;
+  width: 100%;
+}
+
+/* ==========================================
+   5. HOME PAGE
+   Top banner and category pictures.
+   ========================================== */
+.hero {
+  position: relative;
+  max-width: 1040px;
+  margin: auto;
+  text-align: center;
+}
+
+.hero > img {
+  width: 100%;
+  object-fit: cover;
+  min-height: 0;
+}
+
+.hero div {
+  position: absolute;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  justify-content: center;
+  gap: 10px;
+  inset: 18% 4% auto;
+  min-height: 66%;
+  padding: 12px;
+  background: #f4f4f1;
+  border-radius: 12px;
+}
+
+.hero h1,
+.hero p {
+  flex-basis: 100%;
+  margin: 0;
+  text-shadow: none;
+}
+
+.cats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 260px 170px 170px;
+  gap: 14px;
+}
+
+.tile {
+  position: relative;
+}
+
+.tile.big {
+  grid-column: span 2;
+}
+
+.tile.wide {
+  grid-column: span 2;
+}
+
+.tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.tile span {
+  position: absolute;
+  left: 14px;
+  bottom: 10px;
+  color: #fff;
+  font-weight: 700;
+  font-size: 18px;
+  text-shadow: 0 1px 6px #000;
+}
+
+.hero h1 {
+  font-size: 20px;
+}
+
+.hero .btn {
+  padding: 6px 12px;
+  font-size: 11px;
+}
+
+/* ==========================================
+   6. PRODUCTS
+   Product cards and the single product page.
+   ========================================== */
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.card img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 8px;
+}
+
+.card h3,
+.card p {
+  margin: 0;
+}
+
+.card .btn {
+  margin-top: auto;
+}
+
+.price {
+  font-weight: 600;
+}
+
+.sale {
+  color: #c31d1d;
+}
+
+.tag {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 0 8px;
+  background: #000;
+  color: #fff;
+  font-size: 11px;
+  border-radius: 4px;
+}
+
+.tag.sale {
+  background: #c31d1d;
+}
+
+.close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.product {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.thumbs {
+  display: flex;
+  gap: 8px;
+}
+
+.thumbs img {
+  width: 70px;
+  margin-bottom: 10px;
+  border-radius: 6px;
+}
+
+.photo {
+  width: 100%;
+  border-radius: 8px;
+}
+
+input.dot,
+span.dot {
+  appearance: none;
+  display: inline-block;
+  width: 30px;
+  height: 30px;
+  margin-right: 10px;
+  padding: 0;
+  border: 1px solid #ccc;
+  border-radius: 50%;
+}
+
+input.dot:checked {
+  outline: 2px solid #000;
+  outline-offset: 2px;
+}
+
+.pill input {
+  position: absolute;
+  opacity: 0;
+}
+
+.pill span {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 6px 15px;
+  border: 1px solid #ddd;
+  border-radius: 30px;
+}
+
+.pill input:checked + span {
+  background: #000;
+  color: #fff;
+}
+
+.pill input:disabled + span {
+  color: #bbb;
+}
+
+.qty {
+  width: 70px;
+}
+
+details {
+  padding: 12px 0;
+  border-bottom: 1px solid #ddd;
+}
+
+summary {
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* ==========================================
+   7. OTHER PAGES
+   Shop filters, cart, checkout steps and the About page.
+   ========================================== */
+aside label {
+  display: block;
+  margin: 6px 0;
+}
+
+.pages {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.pages a {
+  padding: 5px 13px;
+  border: 1px solid #ddd;
+  border-radius: 30px;
+}
+
+.pages a:nth-child(2) {
+  background: #000;
+  color: #fff;
+}
+
+.item {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.item img {
+  width: 80px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.item > div {
+  flex: 1;
+}
+
+.steps {
+  display: flex;
+  padding: 0;
+  list-style: none;
+  counter-reset: n;
+  text-align: center;
+}
+
+.steps li {
+  flex: 1;
+  counter-increment: n;
+  font-size: 12px;
+}
+
+.steps li::before {
+  content: counter(n);
+  display: block;
+  width: 28px;
+  height: 28px;
+  margin: auto;
+  line-height: 28px;
+  border-radius: 50%;
+  background: #e5e5e5;
+}
+
+.steps .done::before {
+  background: #000;
+  color: #fff;
+}
+
+.tick {
+  width: 56px;
+  height: 56px;
+  margin: auto auto 16px;
+  line-height: 56px;
+  border-radius: 50%;
+  background: #000;
+  color: #fff;
+  font-size: 26px;
+}
+
+.intro {
+  flex-direction: column;
+}
+
+.intro img {
+  border-radius: 8px;
+  max-width: 100%;
+}
+
+.stats {
+  margin: 24px 0;
+  padding: 16px 0;
+  border-block: 1px solid #eee;
+}
+
+/* ==========================================
+   8. LARGER SCREENS
+   Media query: these rules apply from 801px wide (tablet landscape and desktop).
+   ========================================== */
+@media (min-width: 801px) {
+  nav {
+    order: 0;
+    width: auto;
+    gap: 26px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .grid.three {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .split {
+    grid-template-columns: 2fr 1fr;
+  }
+
+  .split.left {
+    grid-template-columns: 210px 1fr;
+  }
+
+  .split.wide {
+    grid-template-columns: 1fr 1.4fr;
+  }
+
+  .cats {
+    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-rows: 200px 200px;
+  }
+
+  .tile.big {
+    grid-column: auto;
+    grid-row: span 2;
+  }
+
+  .product {
+    grid-template-columns: 70px 1.3fr 1fr;
+  }
+
+  .thumbs {
+    display: block;
+  }
+
+  .intro {
+    flex-direction: row;
+  }
+
+  .intro img {
+    max-width: 58%;
+  }
+
+  .hero div {
+    inset: 33% 21% auto;
+    min-height: 34%;
+  }
+
+  .hero h1 {
+    font-size: 34px;
+  }
+
+  .hero .btn {
+    padding: 11px 20px;
+    font-size: 14px;
+  }
+}
+
+/* ==========================================
+   9. BOOTSTRAP FIXES AND CSS BUTTONS
+   ========================================== */
+.btn {
+  --bs-btn-color: #fff;
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: #333;
+  --bs-btn-hover-border-color: #333;
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: #333;
+}
+.btn.light {
+  --bs-btn-color: #000;
+  --bs-btn-hover-color: #000;
+  --bs-btn-hover-bg: #eee;
+  --bs-btn-active-color: #000;
+  --bs-btn-active-bg: #ddd;
+}
+.btn.shop:hover {
+  background: #4a22d4;
+  color: #fff;
+}
+.btn.paypal:hover {
+  background: #f0b420;
+  color: #000;
+}
+.card {
+  background: transparent;
+  border: 0;
+}
+label {
+  cursor: pointer;
+}
+
+/* search popup (opens with :target) */
+.search {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  background: rgba(0, 0, 0, 0.5);
+  padding: 80px 16px;
+}
+.search:target {
+  display: block;
+}
+.search .panel {
+  max-width: 420px;
+  margin: auto;
+}
+
+/* filters */
+input.dot:checked {
+  outline: 2px solid #000;
+}
+.shop:has(.cat:checked):not(:has(.f-all:checked)):not(:has(.f-clothing:checked))
+  [data-cat="clothing"],
+.shop:has(.cat:checked):not(:has(.f-all:checked)):not(:has(.f-footwear:checked))
+  [data-cat="footwear"],
+.shop:has(.cat:checked):not(:has(.f-all:checked)):not(:has(.f-accessories:checked))
+  [data-cat="accessories"],
+.shop:has(input.dot:checked):not(:has(.f-black:checked)) [data-color="black"],
+.shop:has(input.dot:checked):not(:has(.f-white:checked)) [data-color="white"],
+.shop:has(input.dot:checked):not(:has(.f-grey:checked)) [data-color="grey"],
+.shop:has(.f-u200:checked) [data-u200="0"],
+.shop:has(.f-u500:checked) [data-u500="0"] {
+  display: none;
+}
+
+/* sorting */
+.shop:has(option[value="low"]:checked) .card {
+  order: var(--p);
+}
+.shop:has(option[value="high"]:checked) .card {
+  order: calc(10000 - var(--p));
+}
+
+/* product counter */
+.shop,
+.wish {
+  counter-reset: items;
+}
+.shop .card,
+.wish .card {
+  counter-increment: items;
+}
+.count::after {
+  content: "Items shown: " counter(items);
+}
+
+/* pagination */
+.pages label,
+.pages span {
+  padding: 5px 13px;
+  border: 1px solid #ddd;
+  border-radius: 30px;
+}
+.pages .arrow,
+.nomore {
+  display: none;
+}
+.shop:has(#pg2:checked) :is(.grid, .count),
+.shop:has(#pg3:checked) :is(.grid, .count),
+.shop:has(#pg8:checked) :is(.grid, .count) {
+  display: none;
+}
+.shop:has(#pg2:checked) .nomore,
+.shop:has(#pg3:checked) .nomore,
+.shop:has(#pg8:checked) .nomore {
+  display: block;
+}
+.shop:has(#pg1:checked) :is(.prev1, .next1),
+.shop:has(#pg2:checked) :is(.prev2, .next2),
+.shop:has(#pg3:checked) :is(.prev3, .next3),
+.shop:has(#pg8:checked) :is(.prev8, .next8) {
+  display: inline-block;
+}
+.shop:has(#pg1:checked) .n1,
+.shop:has(#pg2:checked) .n2,
+.shop:has(#pg3:checked) .n3,
+.shop:has(#pg8:checked) .n8 {
+  background: #000;
+  color: #fff;
+}
+
+/* wishlist remove */
+.card:has(.rm:checked) {
+  display: none;
+}
+.close {
+  display: grid;
+  place-items: center;
+}
+
+/* promo code */
+.ok,
+.bad,
+.note {
+  display: none;
+}
+.line:has(.apply:checked):has(.code:valid) + .ok,
+.line:has(.apply:checked):has(.code:invalid) + .ok + .bad,
+.note:target {
+  display: block;
+}
+
+/* product thumbnails */
+.thumbs label {
+  display: block;
+}
+.thumbs label:has(input:checked) img {
+  outline: 2px solid #000;
+}
+.m1,
+.m2,
+.m3 {
+  display: none;
+}
+.product:has(#v1:checked) .m0,
+.product:has(#v2:checked) .m0,
+.product:has(#v3:checked) .m0 {
+  display: none;
+}
+.product:has(#v1:checked) .m1,
+.product:has(#v2:checked) .m2,
+.product:has(#v3:checked) .m3 {
+  display: block;
+}
+
+/* keep the original heading look after adding Bootstrap */
+h1,
+h2,
+h3 {
+  font-weight: 700;
+}
+h4 {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 16px 0 8px;
+}
+
+/* ==========================================
+   10. STICKY HEADER, SEARCH, HERO, DEALS, NEWSLETTER, FOOTER
+   ========================================== */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 180px;
+}
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: #fff;
+}
+.search-bar {
+  order: 2;
+  width: 100%;
+}
+.search-bar input {
+  width: 100%;
+  padding: 7px 14px;
+}
+
+/* Full-width hero with a background image */
+.hero {
+  max-width: none;
+  min-height: 420px;
+  display: grid;
+  place-items: center;
+  padding: 24px 16px;
+  background: url("../images/banner.jpg") center / cover;
+}
+.hero div {
+  position: static;
+  min-height: 0;
+  max-width: 600px;
+  padding: 32px 24px;
+}
+.hero h1 {
+  font-size: 28px;
+}
+.hero p {
+  display: block;
+}
+
+.tile {
+  display: block;
+  height: 220px;
+  border-radius: 8px;
+}
+.tile.electronics {
+  background: linear-gradient(135deg, #1f3a5f, #4f86c6);
+}
+.tile.books {
+  background: linear-gradient(135deg, #5b3a29, #b07d56);
+}
+.stars {
+  color: #b86e00;
+}
+.card h3 {
+  margin-bottom: 4px;
+}
+.deals {
+  border-top: 4px solid #c31d1d;
+}
+
+.newsletter {
+  padding: 48px 16px;
+  text-align: center;
+  background: #111;
+  color: #fff;
+}
+.newsletter form {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+.newsletter input {
+  width: min(360px, 100%);
+}
+.newsletter .btn {
+  border-color: #fff;
+}
+
+footer.site-footer {
+  display: block;
+  padding: 40px 0 20px;
+}
+.site-footer ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.copyright {
+  margin: 24px 0 0;
+}
+
+/* Cart totals change when the promo code is accepted */
+.discount,
+.total-promo,
+.split:has(.apply:checked):has(.code:valid) .total-full {
+  display: none;
+}
+.split:has(.apply:checked):has(.code:valid) .discount {
+  display: flex;
+}
+.split:has(.apply:checked):has(.code:valid) .total-promo {
+  display: inline;
+}
+
+/* Mobile: tighter spacing */
+@media (max-width: 575px) {
+  .bar {
+    padding: 10px 16px;
+    gap: 8px;
+  }
+  .logo {
+    font-size: 24px;
+  }
+  .wrap {
+    padding: 16px;
+  }
+  .tile {
+    height: 160px;
+  }
+  .card h3 {
+    font-size: 13px;
+  }
+  .card .btn {
+    padding: 8px;
+  }
+}
+
+/* Tablet */
+@media (min-width: 576px) and (max-width: 991px) {
+  .hero {
+    min-height: 480px;
+  }
+  .hero h1 {
+    font-size: 32px;
+  }
+  .tile {
+    height: 260px;
+  }
+}
+
+/* Desktop: search sits in the header row */
+@media (min-width: 992px) {
+  html {
+    scroll-padding-top: 90px;
+  }
+  .search-bar {
+    order: 0;
+    width: 200px;
+  }
+  #deals .deals {
+    position: sticky;
+    top: 90px;
+  }
+}
+
+/* Keep the model visible behind the hero text */
+.hero {
+  background-position: 30% center;
+  align-items: end;
+}
+
+@media (min-width: 992px) {
+  .hero {
+    min-height: 500px;
+    align-items: center;
+    justify-items: end;
+    padding-right: max(24px, calc(50% - 520px));
+  }
+}
+
+@media (min-width: 992px) {
+  .hero {
+    background-position: 30% 10%;
+  }
+}
+
+/* Show the whole banner photo, sharp and uncropped from top to bottom */
+.hero { background-position: 13% center; }
+
+@media (min-width: 992px) {
+  .hero {
+    min-height: clamp(500px, 31.25vw, 800px);
+    background-position: left center;
+  }
+}
+
+/* ==========================================
+   11. FINISHING TOUCHES
+   Benefits strip, hover effects and tablet header.
+   ========================================== */
+.perks {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  gap: 8px;
+  padding: 16px;
+  background: #fff;
+  border-bottom: 1px solid #eee;
+  text-align: center;
+}
+.perks p {
+  margin: 0;
+}
+.perks small {
+  display: block;
+}
+.card img,
+.tile img {
+  transition: filter 0.2s;
+}
+.card:hover img,
+.tile:hover img {
+  filter: brightness(0.92);
+}
+.tile {
+  overflow: hidden;
+}
+.tile::after {
+  content: "";
+  position: absolute;
+  inset: 50% 0 0;
+  border-radius: 0 0 8px 8px;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.6));
+}
+.tile span {
+  z-index: 1;
+}
+.card .tag {
+  z-index: 1;
+}
+
+/* Tablet: logo, search and icons share one row */
+@media (min-width: 576px) and (max-width: 991px) {
+  .search-bar {
+    order: 0;
+    width: 40%;
+  }
+}
+
+/* Mobile: the menu scrolls sideways so the header stays short */
+@media (max-width: 575px) {
+  nav {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+}
+
+/* ==========================================
+   12. HERO BANNER
+   The dress stays fully visible on every screen size.
+   ========================================== */
+.hero {
+  min-height: 0;
+  align-items: end;
+  justify-items: center;
+  padding: 430px 16px 24px;
+  background: #d8d8d8 url("../images/banner-mobile.jpg") center top / auto 460px no-repeat;
+}
+@media (min-width: 992px) {
+  .hero {
+    min-height: clamp(560px, 40vw, 760px);
+    align-items: center;
+    justify-items: end;
+    padding: 24px max(24px, calc(50% - 520px)) 24px 24px;
+    background: #d0d0d0 url("../images/banner.jpg") left top / auto 100% no-repeat;
+  }
+  .hero div {
+    max-width: min(520px, 42vw);
+  }
+}
+
+/* Small laptops: give the menu its own row */
+@media (min-width: 992px) and (max-width: 1199px) {
+  nav {
+    order: 3;
+    width: 100%;
+  }
+}
+
+/* electronics and books filters */
+.shop:has(.cat:checked):not(:has(.f-all:checked)):not(:has(.f-headphones:checked)) [data-cat="headphones"],
+.shop:has(.cat:checked):not(:has(.f-all:checked)):not(:has(.f-speaker:checked)) [data-cat="speaker"],
+.shop:has(.cat:checked):not(:has(.f-all:checked)):not(:has(.f-watch:checked)) [data-cat="watch"],
+.shop:has(.cat:checked):not(:has(.f-all:checked)):not(:has(.f-design:checked)) [data-cat="design"],
+.shop:has(.cat:checked):not(:has(.f-all:checked)):not(:has(.f-literature:checked)) [data-cat="literature"],
+.shop:has(.cat:checked):not(:has(.f-all:checked)):not(:has(.f-story:checked)) [data-cat="story"],
+.shop:has(input.dot:checked):not(:has(.f-green:checked)) [data-color="green"],
+.shop:has(.f-u20:checked) [data-u20="0"],
+.shop:has(.f-u30:checked) [data-u30="0"],
+.shop:has(.f-u100:checked) [data-u100="0"] {
+  display: none;
+}
+
+/* vision banner */
+.vision {
+  position: relative;
+  min-height: 266px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.vision img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.vision div {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 48px 24px 18px;
+  color: #fff;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.85));
+}
+.vision p {
+  margin: 0;
+}

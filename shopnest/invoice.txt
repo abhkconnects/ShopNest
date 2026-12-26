@@ -1,0 +1,7 @@
+ShopNest invoice (sample)
+Order: #FH-8942-XCV
+Date: October 24, 2024
+Tailored Black Blazer  $280.00
+Minimalist Leather Sneaker  $120.00
+Tax $32.00
+Total $432.00
